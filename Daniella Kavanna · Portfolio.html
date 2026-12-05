@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniella Kavanna · Machine learning portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2fc;--surface:#ffffff;--ink:#1d1b3a;--muted:#59577a;--line:#dcd8f0;
+  --c1:#5b4bdb;--c2:#e0457b;--c3:#e08a1e;--c4:#0f9d8a;--c5:#3d8bd9;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e0d22;--surface:#17163a;--ink:#ecebff;--muted:#a3a1c8;--line:#2b2a55;
+  --c1:#8f84ff;--c2:#ff6f9f;--c3:#ffb04a;--c4:#35d3bb;--c5:#6db4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0d22;--surface:#17163a;--ink:#ecebff;--muted:#a3a1c8;--line:#2b2a55;
+  --c1:#8f84ff;--c2:#ff6f9f;--c3:#ffb04a;--c4:#35d3bb;--c5:#6db4ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:6px}
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%}
+.hero-text{position:relative;z-index:1;padding:clamp(24px,6vw,72px);max-width:880px;pointer-events:none}
+.hero-text *{pointer-events:auto}
+h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.92;margin:0 0 24px;font-weight:800;letter-spacing:-.04em;font-variation-settings:"opsz" 96}
+.lede{font-size:clamp(1.05rem,2.2vw,1.4rem);max-width:34ch;color:var(--muted);margin:0 0 28px;font-weight:400}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.btn:hover{background:var(--c1);color:#fff}
+.legend{position:absolute;z-index:1;top:20px;right:clamp(16px,4vw,48px);display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end;max-width:360px;font-size:.78rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+main{max-width:1120px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(20px,5vw,48px)}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 12px;font-weight:700}
+.sub{color:var(--muted);max-width:52ch;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s}
+.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--k)}
+.card.wide{grid-column:span 2}
+@media(max-width:720px){.card.wide{grid-column:auto}}
+.art{height:150px;background:color-mix(in srgb,var(--k) 12%,var(--surface));border-bottom:1px solid var(--line)}
+.art svg{width:100%;height:100%;display:block}
+.body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:600;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--ink);border:1px solid var(--k)}
+h3{margin:0;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15}
+.body p{margin:0;color:var(--muted);flex:1}
+.go{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:3px;text-underline-offset:4px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:36px clamp(20px,5vw,48px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1120px;margin:0 auto;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="map" role="img" aria-label="Animated map of points grouping into five colored clusters, one for each project below"></canvas>
+  <div class="legend" id="legend"></div>
+  <div class="hero-text">
+    <h1>Daniella Kavanna</h1>
+    <p class="lede">I build machine learning systems for research, security and biology.</p>
+    <a class="btn" href="#work">See my work</a>
+  </div>
+</header>
+
+<main id="work">
+  <h2>Selected projects</h2>
+  <p class="sub">Five projects across research tooling, cloud ML, cyber defence and bioinformatics. Each links to its code on GitHub.</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <span>Daniella Kavanna</span>
+  <a href="https://github.com/DaniellaKavanna97">github.com/DaniellaKavanna97</a>
+</footer>
+
+<script>
+const P=[
+ {t:"ML Research Connector",tag:"Research",d:"A connector for working with machine learning research, so papers and tools sit within reach of your workflow.",u:"https://github.com/DaniellaKavanna97/ml-research-connector"},
+ {t:"RAG Research Pipeline",tag:"RAG",d:"A retrieval-augmented generation pipeline that answers questions from research content.",u:"https://github.com/DaniellaKavanna97/RAG-Research-Pipeline"},
+ {t:"Machine Learning with SageMaker",tag:"AWS",d:"Training and deploying machine learning models on AWS SageMaker.",u:"https://github.com/DaniellaKavanna97/Machine-Learning-with-SageMaker"},
+ {t:"Cyber Threat Detection",tag:"Security",d:"Machine learning for detecting cyber threats.",u:"https://github.com/DaniellaKavanna97/Cyber-Threat-Detection"},
+ {t:"Peptide Detectability Detector",tag:"Bioinformatics",d:"Predicting which peptides are likely to be detected.",u:"https://github.com/DaniellaKavanna97/Peptide-Detectability-Detector-"}
+];
+const NS="http://www.w3.org/2000/svg";
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+// Cards with seeded mini cluster art
+const grid=document.getElementById("grid"),legend=document.getElementById("legend");
+P.forEach((p,i)=>{
+  const a=document.createElement("a");a.className="card"+(i==0?" wide":"");a.href=p.u;a.target="_blank";a.rel="noopener";
+  a.style.setProperty("--k","var(--c"+(i+1)+")");
+  const r=rng(i*97+13);let dots="";
+  for(let n=0;n<70;n++){const ang=r()*6.283,rad=Math.pow(r(),.7)*52;
+    dots+=`<circle cx="${200+Math.cos(ang)*rad*2.4+(i%2?30:-30)}" cy="${75+Math.sin(ang)*rad}" r="${1.5+r()*3}" fill="var(--k)" opacity="${.35+r()*.6}"/>`}
+  let lines="";for(let n=0;n<14;n++){lines+=`<line x1="${r()*400}" y1="${r()*150}" x2="${r()*400}" y2="${r()*150}" stroke="var(--k)" stroke-opacity=".12"/>`}
+  a.innerHTML=`<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${lines}${dots}</svg></div>
+  <div class="body"><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">View on GitHub</span></div>`;
+  grid.appendChild(a);
+  legend.innerHTML+=`<span><i style="background:var(--c${i+1})"></i>${p.tag}</span>`;
+});
+
+// Hero: points drift between noise and five clusters; the pointer pushes them aside
+const cv=document.getElementById("map"),cx=cv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,pts=[],mouse={x:-999,y:-999},t0=0;
+const centers=[[.2,.3],[.48,.2],[.78,.3],[.62,.52],[.9,.58]];
+function col(i){return getComputedStyle(document.documentElement).getPropertyValue("--c"+(i+1)).trim()}
+let colors=[];
+function setup(){
+  const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  colors=[0,1,2,3,4].map(col);
+  const r=rng(7);pts=[];
+  for(let n=0;n<260;n++){const k=n%5,c=centers[k],sp=40+r()*70,a=r()*6.283,m=r();
+    pts.push({k,hx:c[0]*W+Math.cos(a)*sp*m*1.6,hy:c[1]*H+Math.sin(a)*sp*m,nx:r()*W,ny:r()*H,x:r()*W,y:r()*H,s:1.6+r()*2.6,ph:r()*6.283})}
+}
+function frame(ts){
+  const t=ts/1000,mix=still?1:Math.min(1,t/3.2),e=1-Math.pow(1-mix,3);
+  cx.clearRect(0,0,W,H);
+  for(const p of pts){
+    const bx=p.nx+(p.hx-p.nx)*e+Math.sin(t*.6+p.ph)*5,by=p.ny+(p.hy-p.ny)*e+Math.cos(t*.5+p.ph)*5;
+    const dx=bx-mouse.x,dy=by-mouse.y,dist=Math.hypot(dx,dy),push=dist<110?(110-dist)/110*38:0;
+    const tx=bx+(dist?dx/dist*push:0),ty=by+(dist?dy/dist*push:0);
+    p.x+=(tx-p.x)*.12;p.y+=(ty-p.y)*.12;
+  }
+  cx.lineWidth=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j];if(a.k!==b.k)continue;
+    const d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<54){cx.globalAlpha=(1-d/54)*.45*e;cx.strokeStyle=colors[a.k];cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+  }
+  for(const p of pts){cx.globalAlpha=.55+.4*e;cx.fillStyle=colors[p.k];cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.283);cx.fill()}
+  cx.globalAlpha=1;
+  if(!still)requestAnimationFrame(frame)
+}
+addEventListener("resize",()=>{setup();if(still)frame(0)});
+const hero=document.querySelector(".hero");
+hero.addEventListener("pointermove",ev=>{const r=cv.getBoundingClientRect();mouse.x=ev.clientX-r.left;mouse.y=ev.clientY-r.top});
+hero.addEventListener("pointerleave",()=>{mouse.x=mouse.y=-999});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{colors=[0,1,2,3,4].map(col)});
+setup();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
