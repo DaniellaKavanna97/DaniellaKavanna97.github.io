@@ -3,140 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daniella Kavanna · Machine learning portfolio</title>
+<title>Daniella Kavanna | Machine Learning Engineer</title>
+<meta name="description" content="Portfolio of Daniella Kavanna: machine learning systems for research, cloud deployment, cyber security and bioinformatics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f2fc;--surface:#ffffff;--ink:#1d1b3a;--muted:#59577a;--line:#dcd8f0;
-  --c1:#5b4bdb;--c2:#e0457b;--c3:#e08a1e;--c4:#0f9d8a;--c5:#3d8bd9;
+  --bg:#000;--surface:#0d0d14;--ink:#f2f1ff;--muted:#a9a7cc;--line:#26253f;
+  --c1:#8f84ff;--c2:#ff6f9f;--c3:#ffb04a;--c4:#35d3bb;--c5:#6db4ff;color-scheme:dark;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e0d22;--surface:#17163a;--ink:#ecebff;--muted:#a3a1c8;--line:#2b2a55;
-  --c1:#8f84ff;--c2:#ff6f9f;--c3:#ffb04a;--c4:#35d3bb;--c5:#6db4ff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e0d22;--surface:#17163a;--ink:#ecebff;--muted:#a3a1c8;--line:#2b2a55;
-  --c1:#8f84ff;--c2:#ff6f9f;--c3:#ffb04a;--c4:#35d3bb;--c5:#6db4ff;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:6px}
-.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
-#map{position:absolute;inset:0;width:100%;height:100%}
-.hero-text{position:relative;z-index:1;padding:clamp(24px,6vw,72px);max-width:880px;pointer-events:none}
-.hero-text *{pointer-events:auto}
-h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.92;margin:0 0 24px;font-weight:800;letter-spacing:-.04em;font-variation-settings:"opsz" 96}
-.lede{font-size:clamp(1.05rem,2.2vw,1.4rem);max-width:34ch;color:var(--muted);margin:0 0 28px;font-weight:400}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
-.btn:hover{background:var(--c1);color:#fff}
-.legend{position:absolute;z-index:1;top:20px;right:clamp(16px,4vw,48px);display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end;max-width:360px;font-size:.78rem;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
-main{max-width:1120px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(20px,5vw,48px)}
-h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 12px;font-weight:700}
-.sub{color:var(--muted);max-width:52ch;margin:0 0 44px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s}
-.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--k)}
-.card.wide{grid-column:span 2}
-@media(max-width:720px){.card.wide{grid-column:auto}}
-.art{height:150px;background:color-mix(in srgb,var(--k) 12%,var(--surface));border-bottom:1px solid var(--line)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(20px,5vw,48px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav b{font-weight:700;letter-spacing:-.01em}
+nav ul{display:flex;gap:clamp(14px,3vw,30px);list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#map{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;padding-top:clamp(72px,14vw,160px);padding-bottom:clamp(56px,9vw,110px)}
+.role{color:var(--c4);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(2.8rem,8.5vw,6.4rem);line-height:.95;margin:0 0 24px;font-weight:800;letter-spacing:-.04em}
+.lede{font-size:clamp(1.05rem,2vw,1.35rem);max-width:46ch;color:var(--muted);margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--c1);border-color:var(--c1);color:#fff}
+.btn.alt:hover{border-color:var(--c1);color:var(--c1)}
+section{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px;font-weight:700}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 40px}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 36px}
+.focus div{border-top:3px solid var(--k);padding-top:16px}
+.focus h3{margin:0 0 6px;font-size:1.2rem}
+.focus p{margin:0;color:var(--muted);font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover,.card:focus-visible{border-color:var(--k);transform:translateY(-3px)}
+.art{height:120px;background:color-mix(in srgb,var(--k) 12%,var(--surface));border-bottom:1px solid var(--line)}
 .art svg{width:100%;height:100%;display:block}
-.body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.tag{align-self:flex-start;font-size:.8rem;font-weight:600;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--ink);border:1px solid var(--k)}
-h3{margin:0;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:600;padding:2px 12px;border-radius:999px;border:1px solid var(--k);background:color-mix(in srgb,var(--k) 16%,transparent)}
+h3.t{margin:0;font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
 .body p{margin:0;color:var(--muted);flex:1}
-.go{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:3px;text-underline-offset:4px;align-self:flex-start}
-footer{border-top:1px solid var(--line);padding:36px clamp(20px,5vw,48px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1120px;margin:0 auto;color:var(--muted)}
+.go{font-weight:600;text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:3px;text-underline-offset:4px;align-self:flex-start}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+#contact{border-bottom:0}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,52px)}
+.contact h2{margin:0 0 8px}.contact p{margin:0;color:var(--muted);max-width:40ch}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
 <body>
+<nav aria-label="Main">
+  <b>Daniella Kavanna</b>
+  <ul><li><a href="#focus">Focus</a></li><li><a href="#work">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
 <header class="hero">
-  <canvas id="map" role="img" aria-label="Animated map of points grouping into five colored clusters, one for each project below"></canvas>
-  <div class="legend" id="legend"></div>
-  <div class="hero-text">
+  <canvas id="map" role="img" aria-label="Decorative animated points grouping into five colored clusters"></canvas>
+  <div class="wrap">
+    <p class="role">Machine learning engineer</p>
     <h1>Daniella Kavanna</h1>
-    <p class="lede">I build machine learning systems for research, security and biology.</p>
-    <a class="btn" href="#work">See my work</a>
+    <p class="lede">I build machine learning systems for research, cloud deployment, cyber security and bioinformatics, from first experiment to running service.</p>
+    <div class="cta"><a class="btn main" href="#work">View projects</a><a class="btn alt" href="https://github.com/DaniellaKavanna97">GitHub profile</a></div>
   </div>
 </header>
 
-<main id="work">
+<main>
+<section id="focus"><div class="wrap">
+  <h2>Areas of focus</h2>
+  <p class="sub">The problems I work on, and the kind of work behind each project below.</p>
+  <div class="focus">
+    <div style="--k:var(--c1)"><h3>Research tooling</h3><p>Connectors and retrieval pipelines that make research content searchable and usable.</p></div>
+    <div style="--k:var(--c3)"><h3>Cloud ML</h3><p>Training and deploying models on AWS SageMaker.</p></div>
+    <div style="--k:var(--c2)"><h3>Security analytics</h3><p>Machine learning models that detect cyber threats.</p></div>
+    <div style="--k:var(--c4)"><h3>Bioinformatics</h3><p>Predictive models for peptide detection in proteomics data.</p></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
   <h2>Selected projects</h2>
-  <p class="sub">Five projects across research tooling, cloud ML, cyber defence and bioinformatics. Each links to its code on GitHub.</p>
+  <p class="sub">Each project links to its source code and documentation on GitHub.</p>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Toolkit</h2>
+  <p class="sub">Technologies and methods across the projects above.</p>
+  <div class="skills"><span>Machine learning</span><span>Retrieval-augmented generation</span><span>AWS SageMaker</span><span>Model training and deployment</span><span>Threat detection</span><span>Bioinformatics</span><span>Research tooling</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <div><h2>Let’s work together</h2><p>See my code, read the project documentation, or get in touch through GitHub.</p></div>
+    <a class="btn main" href="https://github.com/DaniellaKavanna97">Visit GitHub</a>
+  </div>
+</div></section>
 </main>
 
-<footer>
-  <span>Daniella Kavanna</span>
-  <a href="https://github.com/DaniellaKavanna97">github.com/DaniellaKavanna97</a>
-</footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Daniella Kavanna</span><a href="#top" onclick="scrollTo({top:0});return false">Back to top</a></div></footer>
 
 <script>
 const P=[
- {t:"ML Research Connector",tag:"Research",d:"A connector for working with machine learning research, so papers and tools sit within reach of your workflow.",u:"https://github.com/DaniellaKavanna97/ml-research-connector"},
+ {t:"ML Research Connector",tag:"Research",d:"A connector for working with machine learning research, bringing papers and tools into one workflow.",u:"https://github.com/DaniellaKavanna97/ml-research-connector"},
  {t:"RAG Research Pipeline",tag:"RAG",d:"A retrieval-augmented generation pipeline that answers questions from research content.",u:"https://github.com/DaniellaKavanna97/RAG-Research-Pipeline"},
  {t:"Machine Learning with SageMaker",tag:"AWS",d:"Training and deploying machine learning models on AWS SageMaker.",u:"https://github.com/DaniellaKavanna97/Machine-Learning-with-SageMaker"},
  {t:"Cyber Threat Detection",tag:"Security",d:"Machine learning for detecting cyber threats.",u:"https://github.com/DaniellaKavanna97/Cyber-Threat-Detection"},
  {t:"Peptide Detectability Detector",tag:"Bioinformatics",d:"Predicting which peptides are likely to be detected.",u:"https://github.com/DaniellaKavanna97/Peptide-Detectability-Detector-"}
 ];
-const NS="http://www.w3.org/2000/svg";
+document.getElementById("yr").textContent=new Date().getFullYear();
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
-// Cards with seeded mini cluster art
-const grid=document.getElementById("grid"),legend=document.getElementById("legend");
+const grid=document.getElementById("grid");
 P.forEach((p,i)=>{
-  const a=document.createElement("a");a.className="card"+(i==0?" wide":"");a.href=p.u;a.target="_blank";a.rel="noopener";
+  const a=document.createElement("a");a.className="card";a.href=p.u;a.target="_blank";a.rel="noopener";
   a.style.setProperty("--k","var(--c"+(i+1)+")");
-  const r=rng(i*97+13);let dots="";
-  for(let n=0;n<70;n++){const ang=r()*6.283,rad=Math.pow(r(),.7)*52;
-    dots+=`<circle cx="${200+Math.cos(ang)*rad*2.4+(i%2?30:-30)}" cy="${75+Math.sin(ang)*rad}" r="${1.5+r()*3}" fill="var(--k)" opacity="${.35+r()*.6}"/>`}
-  let lines="";for(let n=0;n<14;n++){lines+=`<line x1="${r()*400}" y1="${r()*150}" x2="${r()*400}" y2="${r()*150}" stroke="var(--k)" stroke-opacity=".12"/>`}
-  a.innerHTML=`<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${lines}${dots}</svg></div>
-  <div class="body"><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">View on GitHub</span></div>`;
+  const r=rng(i*97+13);let s="";
+  for(let n=0;n<14;n++)s+=`<line x1="${r()*400}" y1="${r()*120}" x2="${r()*400}" y2="${r()*120}" stroke="var(--k)" stroke-opacity=".14"/>`;
+  for(let n=0;n<60;n++){const g=r()*6.283,d=Math.pow(r(),.7)*44;s+=`<circle cx="${200+Math.cos(g)*d*2.4+(i%2?30:-30)}" cy="${60+Math.sin(g)*d*.9}" r="${1.4+r()*2.8}" fill="var(--k)" opacity="${.35+r()*.6}"/>`}
+  a.innerHTML=`<div class="art"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg></div><div class="body"><span class="tag">${p.tag}</span><h3 class="t">${p.t}</h3><p>${p.d}</p><span class="go">View on GitHub</span></div>`;
   grid.appendChild(a);
-  legend.innerHTML+=`<span><i style="background:var(--c${i+1})"></i>${p.tag}</span>`;
 });
 
-// Hero: points drift between noise and five clusters; the pointer pushes them aside
-const cv=document.getElementById("map"),cx=cv.getContext("2d");
+const cv=document.getElementById("map"),cx=cv.getContext("2d"),hero=document.querySelector(".hero");
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let W,H,pts=[],mouse={x:-999,y:-999},t0=0;
-const centers=[[.2,.3],[.48,.2],[.78,.3],[.62,.52],[.9,.58]];
-function col(i){return getComputedStyle(document.documentElement).getPropertyValue("--c"+(i+1)).trim()}
-let colors=[];
+const css=getComputedStyle(document.documentElement),colors=[1,2,3,4,5].map(n=>css.getPropertyValue("--c"+n).trim());
+let W,H,pts=[],mouse={x:-999,y:-999};
+const centers=[[.58,.25],[.78,.2],[.9,.45],[.68,.6],[.5,.7]];
 function setup(){
   const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  colors=[0,1,2,3,4].map(col);
   const r=rng(7);pts=[];
-  for(let n=0;n<260;n++){const k=n%5,c=centers[k],sp=40+r()*70,a=r()*6.283,m=r();
-    pts.push({k,hx:c[0]*W+Math.cos(a)*sp*m*1.6,hy:c[1]*H+Math.sin(a)*sp*m,nx:r()*W,ny:r()*H,x:r()*W,y:r()*H,s:1.6+r()*2.6,ph:r()*6.283})}
+  for(let n=0;n<200;n++){const k=n%5,c=centers[k],sp=30+r()*60,a=r()*6.283,m=r();
+    pts.push({k,hx:c[0]*W+Math.cos(a)*sp*m*1.5,hy:c[1]*H+Math.sin(a)*sp*m,nx:r()*W,ny:r()*H,x:r()*W,y:r()*H,s:1.5+r()*2.4,ph:r()*6.283})}
 }
 function frame(ts){
-  const t=ts/1000,mix=still?1:Math.min(1,t/3.2),e=1-Math.pow(1-mix,3);
+  const t=ts/1000,mix=still?1:Math.min(1,t/3),e=1-Math.pow(1-mix,3);
   cx.clearRect(0,0,W,H);
   for(const p of pts){
     const bx=p.nx+(p.hx-p.nx)*e+Math.sin(t*.6+p.ph)*5,by=p.ny+(p.hy-p.ny)*e+Math.cos(t*.5+p.ph)*5;
-    const dx=bx-mouse.x,dy=by-mouse.y,dist=Math.hypot(dx,dy),push=dist<110?(110-dist)/110*38:0;
-    const tx=bx+(dist?dx/dist*push:0),ty=by+(dist?dy/dist*push:0);
-    p.x+=(tx-p.x)*.12;p.y+=(ty-p.y)*.12;
+    const dx=bx-mouse.x,dy=by-mouse.y,dist=Math.hypot(dx,dy),push=dist<110?(110-dist)/110*36:0;
+    p.x+=(bx+(dist?dx/dist*push:0)-p.x)*.12;p.y+=(by+(dist?dy/dist*push:0)-p.y)*.12;
   }
-  cx.lineWidth=1;
   for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-    const a=pts[i],b=pts[j];if(a.k!==b.k)continue;
-    const d=Math.hypot(a.x-b.x,a.y-b.y);
-    if(d<54){cx.globalAlpha=(1-d/54)*.45*e;cx.strokeStyle=colors[a.k];cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+    const a=pts[i],b=pts[j];if(a.k!==b.k)continue;const d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<56){cx.globalAlpha=(1-d/56)*.4*e;cx.strokeStyle=colors[a.k];cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
   }
-  for(const p of pts){cx.globalAlpha=.55+.4*e;cx.fillStyle=colors[p.k];cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.283);cx.fill()}
-  cx.globalAlpha=1;
-  if(!still)requestAnimationFrame(frame)
+  for(const p of pts){cx.globalAlpha=.5+.4*e;cx.fillStyle=colors[p.k];cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.283);cx.fill()}
+  cx.globalAlpha=1;if(!still)requestAnimationFrame(frame)
 }
 addEventListener("resize",()=>{setup();if(still)frame(0)});
-const hero=document.querySelector(".hero");
 hero.addEventListener("pointermove",ev=>{const r=cv.getBoundingClientRect();mouse.x=ev.clientX-r.left;mouse.y=ev.clientY-r.top});
 hero.addEventListener("pointerleave",()=>{mouse.x=mouse.y=-999});
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{colors=[0,1,2,3,4].map(col)});
 setup();requestAnimationFrame(frame);
 </script>
 </body>
